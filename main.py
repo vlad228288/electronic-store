@@ -41,7 +41,9 @@ while True:
     print("11. Найпопулярніша категорія")
     print("12. Кількість товарів по категоріях")
     print("13. Вийти")
+    
     choice = input("Оберіть пункт: ")
+    
     if choice == "1":
         name = input("Введіть назву товару: ")
         category = input("Введіть категорію товару: ")
@@ -107,18 +109,20 @@ while True:
 
         for result in results:
             print(f"{i[0]} {i[1]} - {i[2]} замовлень")
+            
     if choice == "10":
         cursor.execute("""SELECT AVG(products.price * orders.quantity)
                         FROM orders
                         INNER JOIN products
                         ON orders.products_id = products.product_id """)
+        check = cursor.fetchone()[0]
         
     if choice == "11":
         cursor.execute(""" SELECT products.category, COUNT(*)
                       FROM orders
                       INNER JOIN products
                       ON orders.product_id = products.product_id
-                      GROPU BY products.category
+                      GROUP BY products.category
                       ORDER BY COUNT(*) DESC
                       LIMIT 1""")
         category = cursor.fetchone()[0]
@@ -134,8 +138,4 @@ while True:
     if choice == "13":
         break
          
-    con.close()          
-                      
-                      
-        
-    
+con.close() 
